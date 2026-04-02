@@ -1186,8 +1186,10 @@
       }
 
       function joinRoom(type) {
-        if (!socket || socket.readyState !== 1) {
+        if (!socket || socket.readyState === 2 || socket.readyState === 3) {
           connect();
+        }
+        if (socket.readyState !== 1) {
           setTimeout(() => joinRoom(type), 200);
           return;
         }
