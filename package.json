@@ -1,0 +1,12 @@
+{
+  "name": "darija-racer",
+  "version": "1.0.0",
+  "description": "Darija Racer - lightweight online typing race",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}

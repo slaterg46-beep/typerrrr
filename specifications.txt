@@ -1,0 +1,129 @@
+Project Name: Darija Racer (Darija Typeracer)
+Version: 1.0
+Date: April 2026
+Target: Web-based typing racing game using Moroccan Darija vocabulary and phrases
+1. Project Overview
+Build a fun, addictive typing race game exactly like typeracer.com, but focused on Moroccan Darija (Darija) words and short natural sentences in Arabizi (Latin script with numbers for Arabic sounds: 3, 7, 9, etc.).
+Players type displayed Darija text as fast and accurately as possible. Their car advances on a track in real time. The game includes:
+
+Single-player practice mode (vs AI bots)
+Multiplayer real-time races (optional future phase)
+Live WPM, accuracy, and timer
+Visual racing feedback (cars moving based on typing progress)
+
+Goal: Help users improve typing speed and familiarity with Darija spelling while having fun racing.
+2. Core Features & Mechanics (Must match typeracer.com behavior)
+2.1 Typing Area
+
+Display a paragraph of Darija text (randomly generated from dictionary or fixed quotes).
+Text length: 35–60 words (approx. 180–350 characters) for a race duration of 30–90 seconds at normal speeds.
+As the player types:
+Correct characters → green background
+Incorrect characters → red background
+Current expected character → highlighted with yellow/glowing effect (and subtle blinking)
+Spaces must be typed correctly (non-breaking space visually)
+
+Backspace allowed (corrects previous mistakes)
+Input field is a single-line text input that captures every keystroke in real time (no submit button)
+
+2.2 Racing Visualization
+
+Horizontal track with 4 lanes (1 player + 3 AI bots in single-player)
+Cars (emojis or simple SVGs): player car highlighted (e.g. 🏎️ with glow)
+Cars move smoothly from left (0%) to right (98%) based on progress = (correctly typed characters / total characters)
+Bots move at realistic varying speeds (slightly randomized so they feel alive, not perfectly linear)
+Player car position updates in real time with every correct keystroke
+
+2.3 Statistics (Live updating)
+
+WPM (Words Per Minute): Standard calculation → (total characters typed / 5) / (elapsed minutes)
+Use gross WPM (ignores errors for movement) but display both gross and net if possible
+
+Accuracy: (correct characters / total characters attempted) × 100
+Time elapsed (seconds)
+Final results screen: Final WPM, Accuracy %, Rank (1st/2nd/etc.), Total characters, Restart button
+
+2.4 Game Flow
+
+"New Race" button → loads new random Darija text, resets everything
+Player focuses on input field and starts typing → race timer starts on first keystroke
+Race ends when player finishes the full text (or all bots finish in multiplayer)
+Show summary + option to race again
+
+2.5 Modes (Phase 1 - MVP)
+
+Practice Mode (Single-player vs 3 AI bots)
+Later: Public lobbies, private rooms, quote-of-the-day, etc.
+
+3. Darija Content System
+
+Dictionary: Large array/list of common Darija words and short phrases in Arabizi (e.g. "labas", "shukran bezzaf", "daba yallah", "kif dayr", "3afak", "safi", "mashi moshkila", "bghit atay", etc.)
+Text generation:
+Random selection of 40–55 words joined by spaces
+Or curated short sentences for more natural flow
+
+Support for numbers (3,7,9,5, etc.) and common punctuation if added later
+Easy to expand: Provide a JSON file or simple array that the developer can edit
+
+4. Technical Requirements
+Frontend (Recommended Stack - choose what your agent prefers):
+
+HTML5 + CSS3 + Vanilla JavaScript (for simplest single HTML file)
+OR React.js / Next.js + TypeScript + Tailwind CSS (modern & scalable)
+Real-time DOM updates for character coloring and car movement (requestAnimationFrame or setInterval ~50ms)
+
+Key Technical Behaviors:
+
+Prevent default browser autocomplete/spellcheck on input
+Capture every keystroke instantly (including backspace)
+Smooth car animation (CSS transition or JS left positioning)
+Mobile-friendly (responsive) but optimized for desktop keyboard
+Dark theme (black/gray background, green accents like typeracer)
+
+Performance:
+
+No lag on typing (even at 150+ WPM)
+Accurate real-time progress sync between typing and car position
+
+Data Storage (Phase 1):
+
+In-memory only (localStorage for high scores/personal bests optional)
+
+5. Non-Functional Requirements
+
+Fully offline capable in single-player
+Clean, minimal UI focused on the race
+Accessibility: High contrast, large font for text
+Cross-browser support (Chrome, Firefox, Edge, Safari)
+No external dependencies for MVP (except optional Google Fonts or Tailwind CDN)
+
+6. Future Enhancements (Nice-to-have - mention if agent can add)
+
+Real-time multiplayer using Socket.io / WebSockets (rooms, live opponent cars + typing cursors)
+User accounts & race history
+Leaderboards (daily/weekly/all-time for Darija)
+Different universes/modes (quotes vs random words, accuracy-only "instant death" mode)
+Sound effects (typing click, race start, finish)
+Custom car selection
+Support for Arabic script (optional side-by-side)
+
+7. Acceptance Criteria
+
+Typing feedback (green/red/current) works exactly like typeracer.com
+Car movement is smooth and directly tied to typing progress
+WPM and accuracy calculations match standard typeracer logic
+Game feels responsive and fun
+Easy to add new Darija words/phrases
+Single HTML file version works perfectly for quick testing
+
+
+Instructions for Coding:
+Use the above specification to build the complete application.
+Start with a single HTML file version (vanilla JS) for instant testing, then offer a modern React version if needed.
+Include a well-commented darija-dictionary.js or array that I can easily expand with hundreds of words and phrases.
+Prioritize:
+
+Perfect typing mechanics & visual feedback
+Smooth racing cars
+Accurate WPM / Accuracy
+Clean code + easy extensibility for Darija content
